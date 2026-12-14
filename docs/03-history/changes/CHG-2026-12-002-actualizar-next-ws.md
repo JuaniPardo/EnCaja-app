@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Integrado |
+| Estado | En producción |
 | Fecha | 2026-12-13 |
 | Rama | `feature/actualizar-next-ws` |
-| Release | Pendiente |
+| Release | v1.12.0 |
 | Tarea relacionada | CHG-2026-12-001, donde apareció el problema |
 | Clasificación | S, riesgo alto por tocar `package.json` y `package-lock.json` |
 | Revisores por ciclo | Ninguno: se hizo fuera de la fábrica, en la sesión de CHG-2026-12-001 |
@@ -46,6 +46,8 @@ Ninguna.
 - Todas las dependencias del lockfile cambiadas vienen del registro oficial.
 
 ## No verificado
+
+El dueño pidió publicar v1.12.0 sin informar una prueba en develop. Todo lo de esta sección sigue sin verificar en producción.
 
 - Login, renovación de sesión y pantallas con datos reales.
 - Despliegue en Vercel y `npm ci` en Linux: los cubren el CI y el despliegue de develop.

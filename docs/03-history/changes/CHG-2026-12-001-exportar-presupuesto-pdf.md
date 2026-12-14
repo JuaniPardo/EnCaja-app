@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Integrado |
+| Estado | En producción |
 | Fecha | 2026-12-13 |
 | Rama | `feature/exportar-presupuesto-pdf` |
-| Release | Pendiente |
+| Release | v1.12.0 |
 | Tarea relacionada | Ninguna |
 | Clasificación | M, riesgo bajo |
 | Revisores por ciclo | Ninguno: se hizo fuera de la fábrica por decisión del usuario |
@@ -45,6 +45,8 @@ Ninguna.
 - Ciclos de corrección usados: no aplica
 
 ## No verificado
+
+El dueño pidió publicar v1.12.0 sin informar una prueba en develop. Todo lo de esta sección sigue sin verificar en producción.
 
 - Safari en iPhone y en Mac, y Firefox.
 - El flujo con datos reales.
