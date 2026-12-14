@@ -275,6 +275,16 @@ El consejo de presupuesto (§13) usa exactamente este mismo criterio (`resolveBu
 - excedida: lo real supera lo presupuestado
 - en riesgo: va adelante del ritmo del mes sin estar excedida
 
+### Exportar a PDF
+
+Desde la pantalla de presupuesto se exporta el período elegido como una hoja pensada para leer, que se guarda en PDF desde la impresión del navegador:
+
+- muestra solo lo previsto, no lo real
+- usa los montos guardados: con cambios sin guardar no exporta y pide guardar o revertir
+- requiere al menos un monto mayor que cero
+- las categorías sin presupuesto se nombran juntas al pie de su sección; las subcategorías sin monto no se listan
+- la puede exportar cualquier rol que vea el presupuesto
+
 ---
 
 ## 10. Categorías y comportamiento
