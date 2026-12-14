@@ -23,3 +23,5 @@ Los cambios anteriores a CHG-2026-11-001 no tienen registro: se rastrean con los
 | [CHG-2026-11-012](CHG-2026-11-012-consejos-lote-2.md) | 2026-11-04 | Consejos y avisos, lote 2 | En producción | v1.10.0 | No |
 | [CHG-2026-11-013](CHG-2026-11-013-errores-usuario.md) | 2026-11-04 | Mensajes de error para el usuario | En producción | v1.10.1 | No |
 | [CHG-2026-11-014](CHG-2026-11-014-consejos-lote-4.md) | 2026-11-04 | Consejos y avisos, lote 4 (motor de consejos) | En producción | v1.11.0 | No |
+| [CHG-2026-12-001](CHG-2026-12-001-exportar-presupuesto-pdf.md) | 2026-12-13 | Exportar el presupuesto a PDF | En producción | v1.12.0 | No |
+| [CHG-2026-12-002](CHG-2026-12-002-actualizar-next-ws.md) | 2026-12-13 | Actualizar Next y ws por vulnerabilidades | En producción | v1.12.0 | No |

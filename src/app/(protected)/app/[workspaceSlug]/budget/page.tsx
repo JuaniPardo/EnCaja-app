@@ -20,11 +20,13 @@ import { notifications } from "@mantine/notifications";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import { CategoryBudgetRow } from "@/features/budget/components/category-budget-row";
+import { BudgetExport } from "@/features/budget/components/budget-export";
 import { BudgetGlobalSummary } from "@/features/budget/components/budget-global-summary";
 import { BudgetLoadErrorAlert } from "@/features/budget/components/budget-load-error-alert";
 import { resolveBudgetBalanceSummary } from "@/features/budget/balance-summary";
 import { BudgetSummaryPanel } from "@/features/budget/components/budget-summary-panel";
 import { parseBudgetAmount } from "@/features/budget/amount-format";
+import { buildBudgetReport, hasUnsavedBudgetAmounts } from "@/features/budget/budget-report";
 import { isBudgetCategoryAtRisk, resolveMonthElapsedRatio } from "@/features/budget/line-status";
 import {
   BudgetLoadError,
@@ -198,7 +200,7 @@ export default function BudgetPage() {
     handleSubmit,
     control,
     reset,
-    formState: { isDirty },
+    formState: { isDirty, defaultValues },
   } = methods;
 
   const watchedItems = useWatch({
@@ -308,6 +310,21 @@ export default function BudgetPage() {
       balance: subtotalByType.income - (subtotalByType.expense + subtotalByType.saving),
     };
   }, [categories, watchedItems]);
+
+  const report = useMemo(
+    () =>
+      buildBudgetReport(
+        budgetLines.map((line) => ({
+          type: line.category.type,
+          categoryId: line.category.id,
+          categoryName: line.category.name,
+          subcategoryId: line.subcategory?.id ?? null,
+          subcategoryName: line.subcategory?.name ?? null,
+          amount: parseBudgetAmount(watchedItems?.[line.index]?.amount) ?? 0,
+        })),
+      ),
+    [budgetLines, watchedItems],
+  );
 
   const balanceSummary = resolveBudgetBalanceSummary(totals.balance);
   const balanceStatus = balanceSummary.status;
@@ -927,9 +944,19 @@ export default function BudgetPage() {
             </Text>
           </Stack>
 
-          <Badge variant="light" color="cyan" size="lg">
-            {selectedPeriodLabel}
-          </Badge>
+          <Group gap="xs">
+            <Badge variant="light" color="cyan" size="lg">
+              {selectedPeriodLabel}
+            </Badge>
+            <BudgetExport
+              report={report}
+              workspaceName={workspace.name}
+              periodLabel={selectedPeriodLabel}
+              currencyFormatter={currencyFormatter}
+              hasUnsavedChanges={hasUnsavedBudgetAmounts(watchedItems, defaultValues?.items)}
+              disabled={baseLoadStatus !== "ready" || !isPeriodReady || isSaving || isCopying}
+            />
+          </Group>
         </Group>
 
         {!canManageStructure ? (

@@ -1,0 +1,251 @@
+/* Los tonos gray-* de Mantine no cambian con el modo oscuro: la hoja siempre sale clara. */
+.sheet {
+  display: none;
+}
+
+@media print {
+  :root:has(> body > .sheet) {
+    color-scheme: light;
+  }
+
+  body:has(> .sheet) {
+    min-height: 0;
+    background: none;
+  }
+
+  body:has(> .sheet) > *:not(.sheet) {
+    display: none !important;
+  }
+
+  .sheet {
+    display: block;
+    color: var(--mantine-color-gray-9);
+    font-size: 10pt;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet :where(h1, h2, p, dl, dd, ul) {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.muted {
+  color: var(--mantine-color-gray-7);
+  font-size: 9pt;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+  margin-bottom: 5mm;
+}
+
+.logo {
+  width: 13mm;
+  height: 13mm;
+}
+
+.heading {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.heading h1 {
+  font-size: 20pt;
+  line-height: 1.15;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 5mm;
+  border: 1px solid var(--mantine-color-gray-4);
+  border-radius: 2mm;
+  break-inside: avoid;
+}
+
+.totals > div {
+  min-width: 0;
+  padding: 3mm;
+}
+
+.totals > div + div {
+  border-left: 1px solid var(--mantine-color-gray-3);
+}
+
+.totals dt {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+  color: var(--mantine-color-gray-7);
+  font-size: 8.5pt;
+}
+
+.totalValue {
+  font-size: 13pt;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.totalDetail {
+  color: var(--mantine-color-gray-7);
+  font-size: 8pt;
+}
+
+.swatch {
+  flex-shrink: 0;
+  width: 2.8mm;
+  height: 2.8mm;
+}
+
+.allocation {
+  margin-bottom: 5mm;
+  break-inside: avoid;
+}
+
+.allocation h2 {
+  margin-bottom: 2mm;
+  font-size: 10pt;
+}
+
+.allocationBar {
+  display: block;
+  width: 100%;
+  height: 8mm;
+  margin-bottom: 1.5mm;
+}
+
+.segment {
+  stroke: var(--mantine-color-white);
+  stroke-width: 2px;
+}
+
+.incomeLimit {
+  stroke: var(--mantine-color-gray-9);
+  stroke-width: 2px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  list-style: none;
+  font-size: 9pt;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+}
+
+.overMessage {
+  margin-top: 1mm;
+  font-size: 9pt;
+  font-weight: 600;
+}
+
+.section {
+  margin-bottom: 4.5mm;
+}
+
+.keepTogether {
+  break-inside: avoid;
+}
+
+.section table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.section thead tr {
+  border-bottom: 0.7mm solid;
+}
+
+.section thead th {
+  padding: 0 1mm 1.2mm;
+  color: var(--mantine-color-gray-7);
+  font-size: 8.5pt;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.section thead .sectionTitle {
+  width: 42%;
+  color: var(--mantine-color-gray-9);
+  font-size: 12.5pt;
+  font-weight: 700;
+}
+
+.section tbody {
+  break-inside: avoid;
+}
+
+.section tbody th,
+.section tbody td {
+  padding: 1mm;
+  text-align: left;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+
+.section tbody th {
+  font-weight: inherit;
+}
+
+.section .amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.section tbody + tbody .category {
+  border-top: 1px solid var(--mantine-color-gray-3);
+}
+
+.category {
+  font-weight: 600;
+}
+
+.category td:not(.amount) {
+  font-size: 9pt;
+  font-weight: 400;
+}
+
+.shareBar {
+  width: 34mm;
+  height: 2.4mm;
+  margin-right: 2mm;
+}
+
+.detail {
+  color: var(--mantine-color-gray-7);
+}
+
+.section .detail :is(th, td) {
+  padding-block: 0.3mm;
+}
+
+.section .detail th {
+  padding-left: 5mm;
+}
+
+.section .detail:last-child :is(th, td) {
+  padding-bottom: 1.5mm;
+}
+
+.sectionTotal {
+  border-top: 1px solid var(--mantine-color-gray-6);
+  font-weight: 700;
+}
+
+.unbudgeted {
+  margin: 1.5mm 1mm 0;
+  color: var(--mantine-color-gray-7);
+  font-size: 8.5pt;
+}

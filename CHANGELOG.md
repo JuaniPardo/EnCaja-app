@@ -1,3 +1,11 @@
+## [1.12.0] - 2026-12-13
+
+### Added
+- The monthly budget can be exported to PDF from the budget page. It opens the browser print dialog with an A4 sheet made for reading: period, workspace, totals, how planned income is allocated, and planned amounts by category and subcategory. It always prints in light colors, works in black and white, and asks to save or revert first when there are unsaved changes.
+
+### Security
+- Updated Next.js to 16.4.6 and ws to 8.23.2, which fix the known vulnerabilities reported for production dependencies. This also stops the build from failing intermittently with a security error.
+
 ## [1.11.0] - 2026-11-04
 
 ### Added
